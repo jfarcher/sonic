@@ -1,24 +1,48 @@
 {
     "config": {
-        "abort": {
-            "already_configured": "Device is already configured"
+        "step": {
+            "user": {
+                "title": "Sign in to Hero Labs / Watergate",
+                "description": "How do you sign in to the Watergate app?",
+                "menu_options": {
+                    "password": "Email and password",
+                    "token": "Sign in with Apple / Google (access token)"
+                }
+            },
+            "password": {
+                "description": "Log into your Hero Labs account.",
+                "data": {
+                    "username": "Username",
+                    "password": "Password"
+                },
+                "data_description": {
+                    "username": "Hero Labs username, typically an email address."
+                }
+            },
+            "token": {
+                "title": "Access token",
+                "description": "For accounts that use Sign in with Apple or Google. Paste the access token the Watergate app sends in its `Authorization: Bearer ...` header (the `Bearer ` prefix is optional). The integration keeps the token refreshed; if it ever expires you'll be asked for a new one.",
+                "data": {
+                    "access_token": "Access token"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Reauthenticate Sonic",
+                "description": "Your Sonic credentials are no longer valid. Enter a new access token (or password) to reconnect.",
+                "data": {
+                    "access_token": "Access token",
+                    "password": "Password"
+                }
+            }
         },
         "error": {
             "cannot_connect": "Failed to connect",
             "invalid_auth": "Invalid authentication",
             "unknown": "Unexpected error"
         },
-        "step": {
-            "user": {
-                "data": {
-                    "password": "Password",
-                    "username": "Username"
-                },
-                "data_description": {
-                    "username": "Hero Labs username, typically an email address."
-                },
-                "description": "Log into your Hero Labs account."
-            }
+        "abort": {
+            "already_configured": "Device is already configured",
+            "reauth_successful": "Re-authentication was successful"
         }
-   }
+    }
 }
