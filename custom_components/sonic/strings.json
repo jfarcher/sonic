@@ -2,6 +2,14 @@
   "config": {
     "step": {
       "user": {
+        "title": "Sign in to Hero Labs / Watergate",
+        "description": "How do you sign in to the Watergate app?",
+        "menu_options": {
+          "password": "Email and password",
+          "token": "Sign in with Apple / Google (access token)"
+        }
+      },
+      "password": {
         "description": "Log into your Hero Labs account.",
         "data": {
           "username": "[%key:common::config_flow::data::username%]",
@@ -9,6 +17,21 @@
         },
         "data_description": {
           "username": "Hero Labs username, typically an email address."
+        }
+      },
+      "token": {
+        "title": "Access token",
+        "description": "For accounts that use Sign in with Apple or Google. Paste the access token the Watergate app sends in its `Authorization: Bearer ...` header (the `Bearer ` prefix is optional). The integration keeps the token refreshed; if it ever expires you'll be asked for a new one.",
+        "data": {
+          "access_token": "[%key:common::config_flow::data::access_token%]"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Sonic",
+        "description": "Your Sonic credentials are no longer valid. Enter a new access token (or password) to reconnect.",
+        "data": {
+          "access_token": "[%key:common::config_flow::data::access_token%]",
+          "password": "[%key:common::config_flow::data::password%]"
         }
       }
     },
@@ -18,7 +41,8 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]"
     }
   }
 }

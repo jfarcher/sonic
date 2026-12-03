@@ -5,11 +5,12 @@ import asyncio
 from datetime import timedelta
 from typing import Any
 
-from async_timeout import timeout
+from asyncio import timeout
 from herolabsapi.client import Client
-from herolabsapi.errors import RequestError
+from herolabsapi.errors import InvalidCredentialsError, RequestError
 
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import DOMAIN as SONIC_DOMAIN, LOGGER
@@ -42,7 +43,9 @@ class PropertyDataUpdateCoordinator(DataUpdateCoordinator):
                         self._update_property(),
                     ]
                 )
-        except (RequestError) as error:
+        except InvalidCredentialsError as error:
+            raise ConfigEntryAuthFailed(error) from error
+        except RequestError as error:
             raise UpdateFailed(error) from error
 
     @property
